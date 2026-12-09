@@ -11,4 +11,4 @@ RUN set -eu; \
     done; \
     rm -rf /tmp/rds-ca
 
-USER jira
+USER 1000
