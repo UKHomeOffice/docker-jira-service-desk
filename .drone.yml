@@ -25,14 +25,14 @@ steps:
       cpu: 1000
       memory: 1024Mi
   environment:
-    IMAGE_NAME: 340268328991.dkr.ecr.eu-west-2.amazonaws.com/acp/trivy/server:${DRONE_COMMIT_SHA}
+    IMAGE_NAME: quay.io/ukhomeofficedigital/jira-service-desk:${DRONE_COMMIT_SHA}
     IGNORE_UNFIXED: "true"
     FAIL_ON_DETECTION: "false"
+  depends_on:
+    - build-image
   when:
     event:
-    - pull_request
     - push
-    - tag
 
 - name: publish-tag
   image: plugins/docker
