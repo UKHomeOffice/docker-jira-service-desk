@@ -14,6 +14,7 @@ RUN set -eux; \
       fonts-dejavu-core \
       unzip \
       xmlstarlet; \
+    apt-get upgrade -y --no-install-recommends; \
     rm -rf /var/lib/apt/lists/*; \
     groupadd --system --gid 1000 jira; \
     useradd --system --uid 1000 --gid jira --home-dir /home/jira --create-home jira; \
